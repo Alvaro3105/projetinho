@@ -2,6 +2,11 @@
 
 Mudanças importantes do JARVIS (antigo CAREER OS). Datas em DD/MM/AAAA.
 
+## 04/12/2026 — Visual mais simples
+
+- Removidos: faixa técnica do Painel, luz que segue o ponteiro, pontos em órbita e anéis extras do núcleo, grade, textura e pontos de luz do fundo.
+- Mantidos: núcleo com os três anéis de dados e as fases, animações principais, sons opcionais, efeitos essenciais e todas as correções da evolução anterior.
+
 ## 24/11/2026 — Evolução: núcleo, efeitos, responsividade e auditoria geral
 
 **Correções (classificadas por severidade)**

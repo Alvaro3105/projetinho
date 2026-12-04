@@ -133,7 +133,7 @@ function appearance({ store }) {
         chips([['aberto', 'Expandido'], ['recolhido', 'Recolhido']], st.sidebarCollapsed ? 'recolhido' : 'aberto', (k) => store.setSettings({ sidebarCollapsed: k === 'recolhido' }), 'Menu lateral')),
       row('Animações', 'Reduzir desliga a abertura, a rotação do núcleo e as transições. O JARVIS também respeita a preferência do sistema.',
         chips([['system', 'Seguir o sistema'], ['reduced', 'Reduzir']], st.motion === 'reduced' ? 'reduced' : 'system', (k) => store.setSettings({ motion: k }), 'Animações')),
-      row('Efeitos visuais', 'Completos: vidro, brilhos, luz que segue o ponteiro e partículas do núcleo. Essenciais: superfícies sólidas e sem brilhos, para computadores e celulares mais simples.',
+      row('Efeitos visuais', 'Completos: vidro no cabeçalho e brilho nos anéis do núcleo. Essenciais: superfícies sólidas e sem brilho, para computadores e celulares mais simples.',
         chips([['completos', 'Completos'], ['essenciais', 'Essenciais']], st.fx === 'essenciais' ? 'essenciais' : 'completos', (k) => store.setSettings({ fx: k }), 'Efeitos visuais')),
       row('Sons', 'Toques curtos e baixos ao concluir, salvar ou errar. Só tocam logo depois de uma ação sua; nada toca ao abrir a página.',
         h('div', { class: 'row' },

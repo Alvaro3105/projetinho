@@ -48,3 +48,21 @@ Resoluções: 320×568, 360×800, 390×844, 430×932, 768×1024, 1024×768, 1366
 - **Transição de tema** com revelação circular só existe em navegadores com View Transitions (Chrome, Edge, Safari recentes); nos demais, a troca é imediata.
 - **Colar um backup muito grande** (130 KB) é instantâneo com Ctrl+V. Só a digitação simulada por automação (`insertText`) é lenta, por limitação do navegador.
 - Não houve teste em aparelhos físicos nem com leitores de tela reais (NVDA, VoiceOver); a verificação foi por automação e por regras do axe.
+
+## Reexecução após a simplificação (04/12/2026)
+
+Depois de tirar os efeitos extras (faixa técnica, luz do ponteiro, pontos em órbita, grade e textura do fundo):
+
+| Bateria | Resultado |
+|---|---|
+| Testes unitários | 39/39 |
+| Auditoria funcional | 80/80 |
+| Fluxos de uso | 18/18 |
+| Preservação de dados | 15/15 |
+| Estados do núcleo | 9/9 |
+| Extras (celular, tablet, teclado, sons, efeitos, locale) | 24/24 |
+| axe-core, 14 módulos × 2 temas × 390/1440 px | 0 violações |
+| Rolagem lateral e erros de JS, 14 módulos × 2 temas × 4 tamanhos | 0 |
+| Alvos < 24 px (320–768 px) | 0 |
+
+Corrigido nesta rodada: o número de notificações no tema Gelo tinha texto escuro sobre âmbar escuro (2,86:1); agora usa texto branco (6,56:1).

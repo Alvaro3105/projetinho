@@ -121,10 +121,9 @@ O núcleo **não** simula estados de IA ("pensando", "ouvindo", "processando").
 
 | Camada (de fora para dentro) | O que mostra | Fonte |
 |---|---|---|
-| Anéis de marcação girando devagar (220 s, 90 s, 140 s) | ambiente, sem significado de dado | decorativo |
+| Anéis de marcação girando devagar (90 s e 140 s) | ambiente, sem significado de dado | decorativo |
 | Órbita com nós F1–F6 | as 6 fases da trajetória; atual em âmbar com halo | calendário das fases |
 | Arco âmbar fino na órbita | avanço no período da fase atual | data de hoje × início/fim da fase |
-| Pontos em órbita | uma sessão registrada nos últimos 7 dias = um ponto (até 14) | Estudos + Inglês |
 | Arco ciano | consistência (dias com estudo em 28) | sessões |
 | Arco azul | metas da semana cumpridas | metas |
 | Arco âmbar | avaliações diagnósticas feitas | avaliações |
@@ -137,7 +136,7 @@ O núcleo **não** simula estados de IA ("pensando", "ouvindo", "processando").
 | Normal | há dados | anéis em cor plena |
 | Sem dados (`vazio`) | nenhum arco com valor e nenhuma sessão | cores mais apagadas, rotação mais lenta, "Aguardando os primeiros registros" |
 | Atualização (`atualizado`) | qualquer contagem mudou | onda circular ciano |
-| Progresso registrado (`progresso`) | sessão nova ou atividade concluída | onda + arco de consistência acende + ponto novo entra na órbita |
+| Progresso registrado (`progresso`) | sessão nova ou atividade concluída | onda + arco de consistência acende |
 | Meta concluída (`meta`) | uma meta passou a "cumprida" | onda verde + arco de metas acende |
 | Nova atividade (`atividade`) | atividade criada | onda azul |
 
@@ -148,9 +147,8 @@ Cada mudança mostra um rótulo curto sob o núcleo ("Meta concluída"). Os arco
 | Efeito | Onde | Desliga com |
 |---|---|---|
 | Vidro (blur) | cabeçalho, navegação inferior, fundo de modais | Efeitos essenciais |
-| Luz que segue o ponteiro (`.spot`) | painel do núcleo, campo de comando, ações rápidas, módulos | Efeitos essenciais; só com mouse |
-| Bordas luminosas | topo de modais, faixa de indicadores, divisor da faixa técnica | — (estático) |
-| Atmosfera | textura fina, pontos de luz, grade de HUD com borda esmaecida (Assistente) | Efeitos essenciais |
+| Bordas luminosas | topo de modais e faixa de indicadores | — (estático) |
+| Atmosfera | só gradientes radiais suaves no fundo (sem grade, textura ou pontos) | — |
 | Entrada de módulo | conteúdo, linha do título, barras, arcos e gráficos | Reduzir animações |
 | Transição de valores | barras de progresso e arcos vão do valor anterior ao novo | Reduzir animações |
 | Conclusão | marcador "salta", anel verde, linha riscada antes de sair da lista | Reduzir animações |
@@ -161,7 +159,7 @@ Cada mudança mostra um rótulo curto sob o núcleo ("Meta concluída"). Os arco
 | Carregando | linhas com brilho correndo (Guia) | Reduzir animações |
 | Sons (opcionais) | concluir, salvar, erro; Web Audio, volume baixo | desligados por padrão |
 
-**Desempenho:** animações contínuas usam só `transform` e `opacity`; a luz do ponteiro atualiza duas variáveis CSS uma vez por quadro; o relógio é um único intervalo para a página inteira; listeners globais são instalados uma vez (teste confirma que abrir/fechar busca, perfil e navegar não acumula listeners). Entradas animadas só tocam ao abrir um módulo, nunca a cada mudança de dado.
+**Desempenho:** animações contínuas usam só `transform` e `opacity`; listeners globais são instalados uma vez (teste confirma que abrir/fechar busca, perfil e navegar não acumula listeners). Entradas animadas só tocam ao abrir um módulo, nunca a cada mudança de dado.
 
 ## Responsividade
 
@@ -180,5 +178,9 @@ Cada mudança mostra um rótulo curto sob o núcleo ("Meta concluída"). Os arco
 - Alvos ≥ 24 px (2.5.8): marcadores de conclusão 24 px (28 px no toque); botão de menu não encolhe.
 - Tabelas, quadros e mapas com rolagem lateral recebem foco pelo teclado.
 - Gaveta (celular/tablet): Esc fecha, foco volta ao botão, o resto da tela fica inerte enquanto ela está aberta.
-- Erros em toasts são anunciados como alerta; a faixa técnica tem separadores para leitura em voz.
+- Erros em toasts são anunciados como alerta.
 - Âmbar do tema Gelo escurecido para #8A4F00 (contraste ≥ 4,5:1 em badges e contadores).
+
+## Simplificação (04/12/2026)
+
+A pedido, o visual ficou mais sóbrio: saíram a faixa técnica do Painel, a luz que seguia o ponteiro, os pontos em órbita do núcleo, os anéis externos extras e a grade/textura/pontos de luz do fundo. Ficaram o núcleo com os três anéis de dados e as fases, as animações principais (entrada, conclusão, transições de valor, modais, toasts, troca de tema), o vidro do cabeçalho e todas as correções de bugs, acessibilidade e responsividade.

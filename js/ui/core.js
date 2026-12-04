@@ -1,8 +1,7 @@
 // JARVIS CORE — núcleo do Painel Inicial.
-// Anéis concêntricos com movimento ambiente lento (decorativo) e camadas que mostram DADOS REAIS:
+// Anéis concêntricos com rotação lenta (decorativa) e camadas que mostram DADOS REAIS:
 //   • três arcos: consistência (28 dias), metas da semana cumpridas, avaliações diagnósticas;
 //   • nós da órbita: as 6 fases da trajetória (atual em âmbar) e o avanço na fase atual pelo calendário;
-//   • pontos em órbita: sessões registradas nos últimos 7 dias (um ponto por sessão, até 14).
 // Estados visuais vêm de mudanças nos seus registros (sessão nova, meta cumprida, atividade nova).
 // O núcleo NÃO simula processamento, escuta, voz ou qualquer estado de IA.
 import { h } from '../core/dom.js';
@@ -139,11 +138,6 @@ export function coreView(state, { center = null, now = today() } = {}) {
     const [x1, y1] = polar(132, a1);
     if (t > 0.01) phaseArc = `<path class="c-phase-arc" d="M${f1(x0)} ${f1(y0)} A132 132 0 0 1 ${f1(x1)} ${f1(y1)}"/><circle class="c-phase-tip" cx="${f1(x1)}" cy="${f1(y1)}" r="2.4"/>`;
   }
-  // Pontos em órbita: uma sessão registrada nos últimos 7 dias = um ponto, no "relógio" da semana.
-  const dots = signals.recent.slice(0, 14).map((d, i) => {
-    const [x, y] = polar(140 + (i % 3) * 4, d * (360 / 7) + i * 9 + 6);
-    return `<circle class="c-particle" cx="${f1(x)}" cy="${f1(y)}" r="${i % 2 ? 1.6 : 2.1}" style="animation-delay:${(i * 0.37).toFixed(2)}s"/>`;
-  }).join('');
   const arcsTip = (m) => `${m.name}: ${m.value}`;
   const svg = `<svg viewBox="-24 -24 368 368" aria-hidden="true" focusable="false">
   <defs>
@@ -152,17 +146,11 @@ export function coreView(state, { center = null, now = today() } = {}) {
     <filter id="core-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.2"/></filter>
   </defs>
   <circle class="c-glow" cx="${C}" cy="${C}" r="176" fill="url(#core-glow)"/>
-  <g class="c-layer l1">
-    <circle class="c-ring faint" cx="${C}" cy="${C}" r="168"/>
-    <g class="c-spin slow">${ticks(160, 72, 4, 'c-ticks fine')}</g>
-  </g>
   <g class="c-layer l2">
     <g class="c-spin">${ticks(146, 120, 3, 'c-ticks fine')}</g>
-    <g class="c-spin rev"><circle class="c-dashed" cx="${C}" cy="${C}" r="139"/></g>
     <circle class="c-ring" cx="${C}" cy="${C}" r="132"/>
     ${phaseArc}
     ${nodes}
-    <g class="c-orbit">${dots}</g>
   </g>
   <g class="c-layer l3">
     ${arcLayer('consistencia', R.a1, measures[0].ratio, prevRatios.consistencia, 'a1', arcsTip(measures[0]))}
@@ -175,7 +163,6 @@ export function coreView(state, { center = null, now = today() } = {}) {
     <circle class="c-ring faint" cx="${C}" cy="${C}" r="56"/>
   </g>
   <circle class="c-ripple" cx="${C}" cy="${C}" r="58"/>
-  <circle class="c-ripple r2" cx="${C}" cy="${C}" r="58"/>
 </svg>`;
   const summary = measures.map((m) => `${m.name}: ${m.value}`).join('; ');
   const el = h('figure', {
@@ -194,25 +181,10 @@ export function coreView(state, { center = null, now = today() } = {}) {
 }
 
 /** Legenda dos anéis, com o valor de cada um e de onde ele vem. */
-export function coreLegend(measures, signals) {
+export function coreLegend(measures) {
   const rows = measures.map((m) => h('li', {},
     h('i', { 'aria-hidden': 'true', style: { background: m.color } }),
     h('span', { class: 'cl-name' }, m.name, h('span', { class: 'cl-sub' }, m.sub)),
     h('span', { class: 'cl-val' }, m.value)));
-  if (signals) {
-    rows.push(h('li', {},
-      h('i', { 'aria-hidden': 'true', class: 'dot' }),
-      h('span', { class: 'cl-name' }, 'Pontos em órbita', h('span', { class: 'cl-sub' }, 'Sessões registradas nos últimos 7 dias')),
-      h('span', { class: 'cl-val' }, String(signals.recent.length))));
-  }
   return h('ul', { class: 'core-legend', 'aria-label': 'O que o núcleo mostra' }, rows);
-}
-
-/** Texto do período da fase atual, para o rótulo técnico do painel. */
-export function phaseClock(phase, now = today()) {
-  if (phase.upcoming) return `começa em ${fmtDate(phase.start)}`;
-  if (phase.value >= PHASES.length) return phase.period;
-  const span = Math.max(1, diffDays(phase.start, phase.end));
-  const pct = Math.round(Math.max(0, Math.min(1, diffDays(phase.start, now) / span)) * 100);
-  return `${pct}% do período da fase`;
 }

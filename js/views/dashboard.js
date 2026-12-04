@@ -10,8 +10,7 @@ import { card, stat, progressBar, pct, badge, optBadge, empty, btn, levelView } 
 import { barChart, fmtHours, fmtNum } from '../ui/charts.js';
 import { crud } from '../ui/form.js';
 import { icon } from '../ui/icons.js';
-import { coreView, coreLegend, phaseClock } from '../ui/core.js';
-import { clockText } from '../ui/fx.js';
+import { coreView, coreLegend } from '../ui/core.js';
 import { BRAND, brandMark } from '../core/brand.js';
 import { selectSettingsTab } from './settings.js';
 
@@ -71,7 +70,7 @@ function renderAssistant({ store, navigate, modules = [], openSearch }) {
   const c = st.collections;
   const now = today();
 
-  const { el: core, measures, phase, signals: coreSig, empty: coreEmpty } = coreView(st, {
+  const { el: core, measures, phase } = coreView(st, {
     now,
     center: [
       h('span', { class: 'cc-mark', html: brandMark({ size: 44, id: 'jvcore' }), style: { display: 'block' } }),
@@ -81,24 +80,10 @@ function renderAssistant({ store, navigate, modules = [], openSearch }) {
   });
   const phaseName = phase.label.split(' — ')[1] || phase.label;
 
-  const command = h('button', { type: 'button', class: 'command spot', onclick: () => openSearch?.(), 'aria-describedby': 'cmd-note' },
+  const command = h('button', { type: 'button', class: 'command', onclick: () => openSearch?.(), 'aria-describedby': 'cmd-note' },
     icon('search'), h('span', { class: 'grow' }, 'Buscar metas, competências, projetos, disciplinas…'), h('kbd', { class: 'hide-sm' }, 'Ctrl K'));
 
-  // Faixa técnica do painel: só informação real (data, hora, fase, origem dos dados).
-  // Itens separados por " · " (texto): o leitor de tela lê "24/11/2026 · 23:48", não "24/11/202623:48".
-  const tmItems = [
-    h('span', {}, 'JARVIS CORE'),
-    h('span', {}, fmtDate(now)),
-    h('span', { 'data-clock': '' }, clockText()),
-    h('span', {}, `Fase ${phase.value} · ${phaseClock(phase, now)}`),
-    h('span', { class: 'tm-right' }, coreEmpty ? 'Aguardando os primeiros registros' : 'Dados locais · neste navegador'),
-  ];
-  const telemetry = h('div', { class: 'telemetry', role: 'group', 'aria-label': 'Situação do sistema' },
-    h('span', { class: 'tm-live', 'aria-hidden': 'true' }),
-    tmItems.flatMap((el, i) => (i ? [h('span', { class: 'tm-sep' }, ' · '), el] : [el])));
-
-  const assist = h('section', { class: 'card elevated hud assist spot', 'aria-labelledby': 'page-title' },
-    telemetry,
+  const assist = h('section', { class: 'card elevated hud assist', 'aria-labelledby': 'page-title' },
     h('div', { class: 'assist-core' }, core),
     h('div', { class: 'assist-main' },
       h('div', { class: 'stack', style: { gap: '8px' } },
@@ -109,10 +94,10 @@ function renderAssistant({ store, navigate, modules = [], openSearch }) {
         command,
         h('p', { id: 'cmd-note', class: 'small faint' }, 'Busca em tudo o que você registrou. O assistente com IA ainda não está conectado; quando estiver, este campo será o ponto de conversa.')),
       h('div', { class: 'quick', role: 'group', 'aria-label': 'Ações rápidas' },
-        quickActions(store, navigate, now).map((a) => h('button', { type: 'button', class: 'quick-btn spot', onclick: a.run }, icon(a.icon), h('span', {}, a.label))))),
+        quickActions(store, navigate, now).map((a) => h('button', { type: 'button', class: 'quick-btn', onclick: a.run }, icon(a.icon), h('span', {}, a.label))))),
     h('div', { class: 'assist-legend' },
-      h('span', { class: 'hud-label' }, 'O que o núcleo mostra · de fora para dentro'),
-      coreLegend(measures, coreSig)));
+      h('span', { class: 'hud-label' }, 'O que os anéis mostram · de fora para dentro'),
+      coreLegend(measures)));
 
   // Prioridades: o que vence hoje/atrasou + sinais de atenção, em uma só lista ordenada por urgência.
   const agenda = todayAgenda(st, now);
@@ -144,7 +129,7 @@ function renderAssistant({ store, navigate, modules = [], openSearch }) {
   const access = h('section', { 'aria-labelledby': 'acesso-modulos', class: 'stack', style: { gap: '12px' } },
     h('div', { class: 'row between' }, h('h2', { id: 'acesso-modulos' }, 'Módulos'), h('span', { class: 'hud-label' }, `${modules.length - 1} áreas`)),
     h('nav', { class: 'module-grid', 'aria-label': 'Acesso rápido aos módulos' },
-      modules.filter((m) => m.id !== 'painel').map((m) => h('a', { class: 'module-link spot', href: `#${m.id}` }, icon(m.icon), h('b', {}, m.label), h('span', {}, MODULE_HINTS[m.id] || '')))));
+      modules.filter((m) => m.id !== 'painel').map((m) => h('a', { class: 'module-link', href: `#${m.id}` }, icon(m.icon), h('b', {}, m.label), h('span', {}, MODULE_HINTS[m.id] || '')))));
 
   return h('div', { class: 'stack', style: { gap: '24px' } },
     exampleNotice(store, navigate),

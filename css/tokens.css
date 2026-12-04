@@ -32,6 +32,7 @@
   --primary-soft: rgba(59, 130, 246, 0.14);
   --amber: #f2a93b;         /* "agora" e atenção */
   --amber-soft: rgba(242, 169, 59, 0.12);
+  --on-amber: #1a1000;       /* texto sobre âmbar */
   --on-primary: #ffffff;
   --success: #3dd68c;
   --success-soft: rgba(61, 214, 140, 0.12);
@@ -50,8 +51,6 @@
   --atmosphere: radial-gradient(900px 520px at 78% -12%, rgba(76, 211, 232, 0.075), transparent 62%),
                 radial-gradient(700px 420px at -8% 8%, rgba(59, 130, 246, 0.06), transparent 60%),
                 radial-gradient(1100px 700px at 50% 120%, rgba(76, 211, 232, 0.04), transparent 65%);
-  --grid-lines: linear-gradient(var(--hairline) 1px, transparent 1px) 0 0 / 48px 48px,
-                linear-gradient(90deg, var(--hairline) 1px, transparent 1px) 0 0 / 48px 48px;
 
   /* ---- Barra lateral ---- */
   --side-bg: #05070a;
@@ -98,7 +97,7 @@
   --text: #0b1016; --text-2: #4a5563; --text-3: #5f6b7a;
   --accent: #08778b; --accent-soft: rgba(8, 119, 139, 0.09); --accent-glow: rgba(8, 119, 139, 0.22);
   --primary: #2563eb; --primary-strong: #1f5fd1; --primary-text: #1f5fd1; --primary-soft: rgba(37, 99, 235, 0.09);
-  --amber: #8a4f00; --amber-soft: rgba(138, 79, 0, 0.09);
+  --amber: #8a4f00; --amber-soft: rgba(138, 79, 0, 0.09); --on-amber: #ffffff;
   --success: #167a47; --success-soft: rgba(22, 122, 71, 0.09);
   --warning: #8a4f00; --warning-soft: rgba(138, 79, 0, 0.09);
   --danger: #c93535; --danger-soft: rgba(201, 53, 53, 0.08);
@@ -119,7 +118,7 @@
     --text: #0b1016; --text-2: #4a5563; --text-3: #5f6b7a;
     --accent: #08778b; --accent-soft: rgba(8, 119, 139, 0.09); --accent-glow: rgba(8, 119, 139, 0.22);
     --primary: #2563eb; --primary-strong: #1f5fd1; --primary-text: #1f5fd1; --primary-soft: rgba(37, 99, 235, 0.09);
-    --amber: #8a4f00; --amber-soft: rgba(138, 79, 0, 0.09);
+    --amber: #8a4f00; --amber-soft: rgba(138, 79, 0, 0.09); --on-amber: #ffffff;
     --success: #167a47; --success-soft: rgba(22, 122, 71, 0.09);
     --warning: #8a4f00; --warning-soft: rgba(138, 79, 0, 0.09);
     --danger: #c93535; --danger-soft: rgba(201, 53, 53, 0.08);

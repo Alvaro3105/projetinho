@@ -2,6 +2,11 @@
 
 Mudanças importantes do JARVIS (antigo CAREER OS). Datas em DD/MM/AAAA.
 
+## 08/12/2026 — Núcleo mínimo
+
+- O núcleo do Painel mostra só os três anéis de dados (consistência, metas da semana, diagnóstico). Saíram os anéis girando, a órbita das fases e o brilho.
+- Contraste: vermelho do tema Gelo escurecido para #B42323 (o selo "Atrasado" tinha 4,0:1).
+
 ## 04/12/2026 — Visual mais simples
 
 - Removidos: faixa técnica do Painel, luz que segue o ponteiro, pontos em órbita e anéis extras do núcleo, grade, textura e pontos de luz do fundo.

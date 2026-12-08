@@ -478,37 +478,17 @@ input[type="range"] { padding: 0; accent-color: var(--accent); }
 /* ---------- JARVIS CORE (núcleo) ---------- */
 .core { position: relative; display: grid; place-items: center; aspect-ratio: 1; width: 100%; max-width: 360px; margin-inline: auto; isolation: isolate; }
 .core svg { width: 100%; height: 100%; overflow: visible; }
-.core .c-glow { animation: core-breathe 7s var(--ease-in-out) infinite; transform-origin: 50% 50%; transform-box: view-box; }
-.core .c-ring { fill: none; stroke: var(--border-strong); stroke-width: 1; }
-.core .c-ring.faint { stroke: var(--border); }
-.core .c-ticks { fill: none; stroke: color-mix(in srgb, var(--accent) 45%, transparent); stroke-width: 6; }
-.core .c-ticks.fine { stroke: var(--border-strong); stroke-width: 3; }
-.core .c-spin { transform-origin: 50% 50%; transform-box: view-box; animation: spin 90s linear infinite; will-change: transform; }
-.core .c-spin.rev { animation-duration: 140s; animation-direction: reverse; }
-.core .c-spin.slow { animation-duration: 220s; }
-.core .c-spin.rev.slow { animation-duration: 260s; }
 .core .c-track { fill: none; stroke: var(--neutral-soft); }
 .core .c-track.a1 { stroke: color-mix(in srgb, var(--accent) 13%, transparent); }
 .core .c-track.a2 { stroke: color-mix(in srgb, var(--primary) 15%, transparent); }
 .core .c-track.a3 { stroke: color-mix(in srgb, var(--amber) 13%, transparent); }
-.core .c-arc, .core .c-arc-glow { fill: none; stroke-linecap: round; transition: stroke-dasharray 1100ms var(--ease); }
-.core .c-arc.a1, .core .c-arc-glow.a1, .core .c-cap.a1 { stroke: var(--accent); fill: var(--accent); }
-.core .c-arc.a2, .core .c-arc-glow.a2, .core .c-cap.a2 { stroke: var(--primary); fill: var(--primary); }
-.core .c-arc.a3, .core .c-arc-glow.a3, .core .c-cap.a3 { stroke: var(--amber); fill: var(--amber); }
+.core .c-arc { fill: none; stroke-linecap: round; transition: stroke-dasharray 1100ms var(--ease); }
+.core .c-arc.a1, .core .c-cap.a1 { stroke: var(--accent); fill: var(--accent); }
+.core .c-arc.a2, .core .c-cap.a2 { stroke: var(--primary); fill: var(--primary); }
+.core .c-arc.a3, .core .c-cap.a3 { stroke: var(--amber); fill: var(--amber); }
 .core .c-arc { fill: none !important; }
-.core .c-arc-glow { fill: none !important; opacity: 0.45; }
 .core .c-cap { stroke: none; filter: drop-shadow(0 0 4px currentColor); animation: fade var(--dur-4) var(--ease) 700ms both; }
 .core .c-ghost { fill: none; stroke: var(--border-strong); stroke-dasharray: 2 6; }
-.core .c-node.past { fill: var(--accent); }
-.core .c-node.now { fill: var(--amber); }
-.core .c-node.next { fill: var(--text-3); opacity: 0.7; }
-.core .c-halo { fill: none; stroke: var(--amber); stroke-opacity: 0.5; transform-box: fill-box; transform-origin: center; animation: halo 3.6s var(--ease-in-out) infinite; }
-.core .c-label { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.08em; fill: var(--text-3); }
-.core .c-label.now { fill: var(--amber); }
-.core .c-label.past { fill: var(--accent); }
-.core .c-phase-arc { fill: none; stroke: var(--amber); stroke-width: 2; stroke-linecap: round; opacity: 0.9; }
-.core .c-phase-tip { fill: var(--amber); }
-.core .c-disc { animation: core-breathe 7s var(--ease-in-out) infinite reverse; transform-origin: 50% 50%; transform-box: view-box; }
 .core .c-ripple { fill: none; stroke: var(--accent); stroke-width: 1.5; opacity: 0; transform-origin: 50% 50%; transform-box: view-box; pointer-events: none; }
 .core-center { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; pointer-events: none; }
 .core-center .cc-mark { width: 44px; height: 44px; margin: 0 auto 8px; filter: drop-shadow(0 0 10px var(--accent-glow)); }
@@ -526,23 +506,18 @@ input[type="range"] { padding: 0; accent-color: var(--accent); }
 
 /* Entrada: as camadas aparecem de fora para dentro (só quando a página é aberta) */
 .route-enter .core .c-layer { animation: core-layer-in 700ms var(--ease) both; transform-origin: 50% 50%; transform-box: view-box; }
-.route-enter .core .c-layer.l3 { animation-delay: 100ms; }
-.route-enter .core .c-layer.l4 { animation-delay: 200ms; }
 
 /* Estado "sem dados": o núcleo fica em espera, mais apagado e mais lento */
-.core[data-state="vazio"] svg { filter: saturate(0.6); opacity: 0.92; }
-.core[data-state="vazio"] .c-spin { animation-duration: 260s; }
+.core[data-state="vazio"] svg { opacity: 0.85; }
 
 /* Estados de mudança (vêm dos seus registros) */
 .core[data-event] .c-ripple { animation: ripple 1400ms var(--ease) 200ms both; }
 .core[data-event="meta"] .c-ripple { stroke: var(--success); }
 .core[data-event="atividade"] .c-ripple { stroke: var(--primary); }
-.core[data-event="progresso"] .c-arc-glow.a1, .core[data-event="meta"] .c-arc-glow.a2 { animation: arc-flash 1600ms var(--ease) 300ms both; }
+.core[data-event="progresso"] .c-arc.a1, .core[data-event="meta"] .c-arc.a2 { animation: arc-flash 1600ms var(--ease) 300ms both; }
 
-@keyframes core-breathe { 0%, 100% { opacity: 0.75; transform: scale(0.985); } 50% { opacity: 1; transform: scale(1.015); } }
-@keyframes halo { 0%, 100% { transform: scale(0.85); opacity: 0.35; } 50% { transform: scale(1.25); opacity: 0.75; } }
-@keyframes ripple { from { opacity: 0.8; transform: scale(1); } to { opacity: 0; transform: scale(2.7); } }
-@keyframes arc-flash { 0% { opacity: 0.45; } 30% { opacity: 1; stroke-width: 14; } 100% { opacity: 0.45; } }
+@keyframes ripple { from { opacity: 0.7; transform: scale(1); } to { opacity: 0; transform: scale(1.9); } }
+@keyframes arc-flash { 30% { stroke-width: 10; } }
 @keyframes core-layer-in { from { opacity: 0; transform: scale(0.94) rotate(-6deg); } }
 @keyframes event-chip { 0% { opacity: 0; transform: translate(-50%, 6px); } 12%, 80% { opacity: 1; transform: translate(-50%, 0); } 100% { opacity: 0; transform: translate(-50%, -4px); } }
 
@@ -716,8 +691,8 @@ kbd { font-family: var(--font-mono); font-size: 0.85em; border: 1px solid var(--
 @keyframes boot-out { to { opacity: 0; visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { .boot { display: none; } }
 :root[data-motion="reduced"] .boot { display: none; }
-:root[data-motion="reduced"] .core .c-spin, :root[data-motion="reduced"] .phase.current .phase-dot::after { animation: none; }
-@media (prefers-reduced-motion: reduce) { .core .c-spin, .phase.current .phase-dot::after { animation: none; } }
+:root[data-motion="reduced"] .phase.current .phase-dot::after { animation: none; }
+@media (prefers-reduced-motion: reduce) { .phase.current .phase-dot::after { animation: none; } }
 
 /* ---------- Estado de gravação ---------- */
 .save-state { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-mono); font-size: var(--fs-2xs); letter-spacing: 0.06em; color: var(--text-3); padding: 0 6px; white-space: nowrap; }
@@ -804,18 +779,14 @@ kbd { font-family: var(--font-mono); font-size: 0.85em; border: 1px solid var(--
 /* ---------- Efeitos essenciais: superfícies sólidas, sem vidro e sem brilho ---------- */
 :root[data-fx="essenciais"] .topbar, :root[data-fx="essenciais"] .bottom-nav, :root[data-fx="essenciais"] .modal-backdrop { backdrop-filter: none; -webkit-backdrop-filter: none; }
 :root[data-fx="essenciais"] .topbar, :root[data-fx="essenciais"] .bottom-nav { background: var(--bg); }
-:root[data-fx="essenciais"] .core .c-arc-glow,
-:root[data-fx="essenciais"] .core .c-glow,
-:root[data-fx="essenciais"] .core .c-disc { display: none; }
-:root[data-fx="essenciais"] .core .c-spin, :root[data-fx="essenciais"] .core .c-halo { animation: none; }
 :root[data-fx="essenciais"] .core .c-cap { filter: none; }
 :root[data-fx="essenciais"] .modal, :root[data-fx="essenciais"] .toast { background: var(--surface); }
 :root[data-fx="essenciais"] body { background: var(--bg); }
 
 /* Movimento reduzido: sem pulsação nem brilho correndo */
-:root[data-motion="reduced"] .core .c-glow, :root[data-motion="reduced"] .core .c-disc, :root[data-motion="reduced"] .core .c-halo, :root[data-motion="reduced"] .loading .ld-row { animation: none; }
+:root[data-motion="reduced"] .loading .ld-row { animation: none; }
 @media (prefers-reduced-motion: reduce) {
-  .core .c-glow, .core .c-disc, .core .c-halo, .loading .ld-row { animation: none; }
+  .loading .ld-row { animation: none; }
   ::view-transition-new(root) { animation: none; }
 }
 

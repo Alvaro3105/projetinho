@@ -117,24 +117,16 @@ O núcleo **não** simula estados de IA ("pensando", "ouvindo", "processando").
 - Atalhos de uma tecla (`/`, `?`) não funcionam enquanto se digita.
 
 
-## JARVIS CORE (núcleo) — camadas e estados
+## JARVIS CORE (núcleo) — anéis e estados
 
-| Camada (de fora para dentro) | O que mostra | Fonte |
-|---|---|---|
-| Anéis de marcação girando devagar (90 s e 140 s) | ambiente, sem significado de dado | decorativo |
-| Órbita com nós F1–F6 | as 6 fases da trajetória; atual em âmbar com halo | calendário das fases |
-| Arco âmbar fino na órbita | avanço no período da fase atual | data de hoje × início/fim da fase |
-| Arco ciano | consistência (dias com estudo em 28) | sessões |
-| Arco azul | metas da semana cumpridas | metas |
-| Arco âmbar | avaliações diagnósticas feitas | avaliações |
-| Disco interno com brilho que "respira" (7 s) | ambiente | decorativo |
+O núcleo tem só **três anéis de dados**, de fora para dentro: consistência (ciano, dias com estudo em 28), metas da semana cumpridas (azul) e avaliações diagnósticas feitas (âmbar). Sem dados, o anel aparece tracejado. No centro ficam a marca, o nome e a data.
 
 **Estados** (atributos `data-state` e `data-event` em `.core`), calculados por comparação com o último retrato dos seus registros nesta sessão do navegador:
 
 | Estado | Quando | Visual |
 |---|---|---|
 | Normal | há dados | anéis em cor plena |
-| Sem dados (`vazio`) | nenhum arco com valor e nenhuma sessão | cores mais apagadas, rotação mais lenta, "Aguardando os primeiros registros" |
+| Sem dados (`vazio`) | nenhum arco com valor e nenhuma sessão | anéis um pouco mais apagados |
 | Atualização (`atualizado`) | qualquer contagem mudou | onda circular ciano |
 | Progresso registrado (`progresso`) | sessão nova ou atividade concluída | onda + arco de consistência acende |
 | Meta concluída (`meta`) | uma meta passou a "cumprida" | onda verde + arco de metas acende |
@@ -184,3 +176,7 @@ Cada mudança mostra um rótulo curto sob o núcleo ("Meta concluída"). Os arco
 ## Simplificação (04/12/2026)
 
 A pedido, o visual ficou mais sóbrio: saíram a faixa técnica do Painel, a luz que seguia o ponteiro, os pontos em órbita do núcleo, os anéis externos extras e a grade/textura/pontos de luz do fundo. Ficaram o núcleo com os três anéis de dados e as fases, as animações principais (entrada, conclusão, transições de valor, modais, toasts, troca de tema), o vidro do cabeçalho e todas as correções de bugs, acessibilidade e responsividade.
+
+## Núcleo mínimo (08/12/2026)
+
+O núcleo passou a ter só os três anéis de dados: saíram os anéis de marcação girando, a órbita das fases (F1–F6) e o brilho de fundo. A fase atual continua escrita acima da saudação.

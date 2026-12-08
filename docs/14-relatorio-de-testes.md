@@ -66,3 +66,7 @@ Depois de tirar os efeitos extras (faixa técnica, luz do ponteiro, pontos em ó
 | Alvos < 24 px (320–768 px) | 0 |
 
 Corrigido nesta rodada: o número de notificações no tema Gelo tinha texto escuro sobre âmbar escuro (2,86:1); agora usa texto branco (6,56:1).
+
+## Reexecução com o núcleo mínimo (08/12/2026)
+
+Testes unitários 39/39 · fluxos 18/18 · estados do núcleo 9/9 · extras 24/24 · axe-core 0 violações (14 módulos × 2 temas × 390/1440 px) · rolagem lateral e erros de JS 0 · alvos < 24 px 0. Corrigido: contraste do vermelho no tema Gelo (selo "Atrasado", 4,01:1 → 5,07:1).

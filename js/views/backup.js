@@ -19,23 +19,11 @@ export function setSnapshotBackend(b) { snapshots = b; }
 let tab = 'exportar';
 let auditResult = null;
 
-// Dentro do claude.ai, a capacidade "downloads" salva o arquivo com confirmação sua.
-// Fora dele (computador, GitHub Pages), window.claude não existe e usamos o download do navegador.
-const downloadsCap = typeof window !== 'undefined' && window.claude?.use
-  ? window.claude.use('downloads').catch(() => null)
-  : Promise.resolve(null);
-const withTimeout = (p, ms) => Promise.race([p, new Promise((r) => setTimeout(() => r(null), ms))]);
-
 /**
- * Salva um arquivo de texto. Resultado:
- * 'saved' (você confirmou no claude.ai) · 'declined' (você recusou) · 'browser' (download iniciado) · 'blocked'.
+ * Salva um arquivo de texto pelo download do navegador.
+ * Resultado: 'browser' (download iniciado) · 'blocked' (o ambiente bloqueou; o modal oferece cópia).
  */
 export async function saveFile(filename, text, mime) {
-  const cap = await withTimeout(downloadsCap, 1500);
-  if (cap) {
-    try { await cap.save({ filename, data: text }); return 'saved'; }
-    catch (e) { if (e?.code === 'declined') return 'declined'; /* indisponível: tenta o navegador */ }
-  }
   return downloadText(filename, text, mime) ? 'browser' : 'blocked';
 }
 
@@ -106,11 +94,9 @@ function exportTab({ store }) {
     const { json, hash, counts, bytes } = await buildBackup(store.state, at);
     const filename = `jarvis-backup-${today()}.json`;
     const result = await saveFile(filename, json, 'application/json');
-    if (result === 'declined') { toast('Exportação cancelada. Nenhum backup foi registrado.'); return; }
-    // Registra no histórico quando o arquivo foi salvo ou o download começou; se o ambiente
+    // Registra no histórico quando o download começou; se o ambiente
     // bloqueou, registra só depois que você copiar o conteúdo.
     const record = () => store.markExported({ at: at.toISOString(), kind: 'json', filename, bytes, hash, counts });
-    if (result === 'saved') { record(); toast(`Backup salvo (${filename}).`); return; }
     if (result === 'browser') record();
     showExport({ text: json, filename, downloaded: result === 'browser', hash, onCopy: result === 'blocked' ? record : null });
   };
@@ -118,11 +104,10 @@ function exportTab({ store }) {
     const text = toCSV(store.state, c);
     const filename = `jarvis-${c}-${today()}.csv`;
     const result = await saveFile(filename, text, 'text/csv;charset=utf-8');
-    if (result === 'declined') { toast('Exportação cancelada.'); return; }
     const record = () => store.markExported({ kind: 'csv', filename, bytes: text.length, counts: { [c]: store.list(c).length } });
     if (result === 'blocked') { showExport({ text, filename, downloaded: false, onCopy: record }); return; }
     record();
-    toast(result === 'saved' ? `${COLLECTION_LABELS[c]} salvo em CSV.` : `${COLLECTION_LABELS[c]}: download do CSV iniciado.`);
+    toast(`${COLLECTION_LABELS[c]}: download do CSV iniciado.`);
   };
   return h('div', { class: 'stack' },
     card({ title: 'Backup completo (JSON)', iconName: 'download', sub: 'Contém tudo: competências e histórico, estudos, anotações, notas, projetos, candidaturas, marcos, preferências, rotinas e planejamento. É o arquivo que permite restaurar o JARVIS inteiro.' },
@@ -142,7 +127,7 @@ function showExport({ text, filename, downloaded, hash, onCopy }) {
     title: 'Backup exportado',
     body: h('div', { class: 'stack' },
       h('p', { class: 'small muted' }, downloaded
-        ? `Confira se o arquivo ${filename} apareceu nos seus downloads. Alguns ambientes bloqueiam downloads sem avisar (por exemplo, a visualização dentro do claude.ai): nesse caso, copie o conteúdo abaixo e salve como ${filename.endsWith('.csv') ? '.csv' : '.json'}.`
+        ? `Confira se o arquivo ${filename} apareceu nos seus downloads. Alguns ambientes bloqueiam downloads sem avisar: nesse caso, copie o conteúdo abaixo e salve como ${filename.endsWith('.csv') ? '.csv' : '.json'}.`
         : `O download foi bloqueado neste ambiente. Copie o conteúdo abaixo e salve como ${filename}.`),
       hash ? seal('ok', 'Selo de integridade (SHA-256) incluído', h('code', {}, `${hash.slice(0, 24)}…`), SEAL_PATH.ok) : h('p', { class: 'small faint' }, 'Sem selo de integridade: este navegador não oferece criptografia nesta página (abra por https ou localhost).'),
       h('div', { class: 'field' }, h('label', { for: 'bk-json' }, 'Conteúdo'), area)),

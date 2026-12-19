@@ -6,7 +6,7 @@ Documento vivo. Registra a análise da arquitetura, o que cada fase entrega e as
 
 | Aspecto | Situação | Consequência para a evolução |
 |---|---|---|
-| Aplicação | SPA em JavaScript puro, módulos ES, sem build e sem dependências | Roda em qualquer servidor estático (GitHub Pages, `npm start`) e no artifact do claude.ai. Continua legível para você. |
+| Aplicação | SPA em JavaScript puro, módulos ES, sem build e sem dependências | Roda em qualquer servidor estático (GitHub Pages, `npm start`). Continua legível para você. |
 | Camadas | `core` (estado, esquema, métricas, seed, backup, busca, marca), `ui` (componentes), `views` (uma por tela), `data` (matriz, carreiras, recursos) | Novos módulos entram como novas `views` e novas coleções no esquema, sem reescrever o resto. |
 | Armazenamento | `localStorage`, chave `careeros:v1` (mantida de propósito), esquema versionado, normalização na leitura | Limite de ~5 MB por site. Com notas, flashcards e anotações de vários anos, isso pode apertar (ver Fase 5). |
 | Proteção dos dados | Atualizações do plano só acrescentam ou ajustam o que você não editou; pontos de restauração no IndexedDB antes de operações de risco; backup JSON com SHA-256 | Toda fase nova segue a mesma regra: migração aditiva, ponto de restauração antes, testes de preservação. |
@@ -22,7 +22,7 @@ Documento vivo. Registra a análise da arquitetura, o que cada fase entrega e as
 - **Painel Inicial** revisado: situação acadêmica, "Precisa da sua atenção", agenda de hoje, próximas entregas (14 dias), consistência.
 - **Navegação**: busca global (`Ctrl+K` ou `/`), atalhos (`?`), barra lateral agrupada.
 - **Central de Backup**: JSON com selo SHA-256, CSV por tipo de dado, importação com prévia e conferência do selo, pontos de restauração automáticos, histórico, verificação e correção de integridade, confirmação por digitação nas operações irreversíveis.
-- Dentro do claude.ai, o backup é salvo com a capacidade `downloads` (com confirmação sua). Fora dele, usa o download do navegador.
+- O backup é salvo pelo download do navegador; se o ambiente bloquear, o conteúdo aparece para copiar.
 - Textos antigos dos seus dados ("Skill Tracker", "CAREER OS"...) atualizados só onde você não tinha editado.
 
 ## 3. Fase 2 — Organização e produtividade (próxima)
@@ -46,16 +46,13 @@ Documento vivo. Registra a análise da arquitetura, o que cada fase entrega e as
 
 ## 5. Fase 4 — Inteligência artificial (decisão sua necessária)
 
-O assistente só existirá quando houver um modelo de verdade por trás. As duas opções reais:
+O assistente só existirá quando houver um modelo de verdade por trás. O caminho real é um **backend próprio** que chama a API de um provedor de IA:
 
-| | Opção A — capacidade `sample` do claude.ai | Opção B — backend próprio |
-|---|---|---|
-| Onde funciona | Só no JARVIS aberto como artifact no claude.ai | Em qualquer lugar (GitHub Pages, seu computador) |
-| Chave de API | Nenhuma na página: o claude.ai intermedia | Fica no servidor, nunca no navegador |
-| Custo | Usa o seu plano do claude.ai | Cobrança por uso da API; exige limite de gastos |
-| Contexto dos seus dados | A página envia só o necessário; o modelo pode chamar funções da página (ferramentas) para consultar metas, competências, notas | O backend recebe o contexto da página; mesma lógica de ferramentas |
-| Consentimento | Você autoriza na primeira chamada | Você controla o servidor |
-| Esforço | Baixo | Alto, mas é um ótimo projeto de portfólio: o Projeto #1 (API FastAPI) pode ser esse backend |
+- **Onde funciona:** em qualquer lugar (GitHub Pages, seu computador).
+- **Chave de API:** fica no servidor, nunca no navegador.
+- **Custo:** cobrança por uso da API; exige limite de gastos.
+- **Contexto dos seus dados:** a página envia só o necessário ao backend; o modelo pode chamar funções (ferramentas) para consultar metas, competências e notas.
+- **Esforço:** alto, mas é um ótimo projeto de portfólio: o Projeto #1 (API FastAPI) pode ser esse backend.
 
 **Regras do assistente, qualquer que seja a opção:** responder em PT-BR; separar "dados registrados" de "recomendação"; dizer "não avaliado" quando faltar dado; nunca inventar vagas, requisitos ou progresso; citar fonte e data quando usar informação externa.
 
@@ -65,14 +62,14 @@ O assistente só existirá quando houver um modelo de verdade por trás. As duas
 
 | Integração | Caminho real | Limitações |
 |---|---|---|
-| Google Calendar | (1) No claude.ai: capacidade `mcp` com o seu conector do Google Calendar, usando suas credenciais e com sua autorização. (2) Em qualquer lugar: exportação `.ics` de provas, entregas e entrevistas, para importar na agenda. | (1) só no claude.ai e só se o conector estiver conectado; (2) é exportação, não sincronização contínua. |
-| GitHub | (1) No claude.ai: conector do GitHub via `mcp`. (2) Fora dele: API pública do GitHub para repositórios públicos (sem token, com limite de requisições). | Repositórios privados exigem autorização. |
+| Google Calendar | Exportação `.ics` de provas, entregas e entrevistas, para importar na agenda. | É exportação, não sincronização contínua. |
+| GitHub | API pública do GitHub para repositórios públicos (sem token, com limite de requisições). | Repositórios privados exigem autorização. |
 | Plataformas de cursos | Links e registro manual. Não há API pública confiável e gratuita das principais plataformas para progresso de cursos. | — |
-| Sincronização entre dispositivos | (1) Capacidade `db` do claude.ai com dados em área privada por pessoa; (2) backend próprio (mesmo da Fase 4B). | Exige decidir onde seus dados ficam guardados. |
+| Sincronização entre dispositivos | Backend próprio (o mesmo da Fase 4). | Exige decidir onde seus dados ficam guardados. |
 | Armazenamento maior | Migrar de `localStorage` para IndexedDB com verificação por hash. | Só com sua aprovação explícita. |
 
 ## 7. Decisões que dependem de você
 
-1. **Fase 4:** Opção A (claude.ai), B (backend próprio) ou as duas.
-2. **Fase 5:** onde os dados devem morar para sincronizar (somente no navegador, no claude.ai ou em um servidor seu).
+1. **Fase 4:** quando começar o backend próprio e qual provedor de IA usar.
+2. **Fase 5:** onde os dados devem morar para sincronizar (somente no navegador ou em um servidor seu).
 3. **Fase 5:** autorizar a migração para IndexedDB quando o volume de dados justificar.

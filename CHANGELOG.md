@@ -46,7 +46,7 @@ Mudanças importantes do JARVIS (antigo CAREER OS). Datas em DD/MM/AAAA.
 - **Correções:** o foco não se perde mais ao trocar modo ou filtros (chips com id estável); marcos do Plano de Evolução empilham no celular.
 - **Dados:** mesma chave `careeros:v1`; as novas preferências são campos opcionais em `settings`. Nenhum dado é alterado.
 
-## 24/11/2026 — Painel Inicial revisado com a skill design-autoral
+## 24/11/2026 — Painel Inicial revisado
 
 - Régua das 6 fases da trajetória na saudação, com a posição atual (substitui a linha decorativa).
 - "Hoje" e "Precisa da sua atenção" no topo; indicadores em uma faixa única com divisórias;
@@ -60,7 +60,7 @@ Mudanças importantes do JARVIS (antigo CAREER OS). Datas em DD/MM/AAAA.
 - **PT-BR nativo:** módulos com nomes oficiais (Painel Inicial, Plano de Evolução, Central de Estudos, Laboratório de Projetos, Oportunidades Profissionais, Central de Inglês, Oportunidades e Pesquisa, Central de Backup); datas DD/MM/AAAA e horário 24 h.
 - **Painel Inicial:** situação acadêmica, "Precisa da sua atenção", agenda de hoje, próximas entregas de todos os módulos, indicador de consistência.
 - **Busca global** (`Ctrl+K` ou `/`) e atalhos (`?`).
-- **Central de Backup:** JSON com selo SHA-256, CSV, importação com prévia, pontos de restauração automáticos no IndexedDB, histórico de backups, verificação e correção de integridade, confirmação por digitação. Dentro do claude.ai, os arquivos são salvos pela capacidade `downloads`.
+- **Central de Backup:** JSON com selo SHA-256, CSV, importação com prévia, pontos de restauração automáticos no IndexedDB, histórico de backups, verificação e correção de integridade, confirmação por digitação.
 - **Proteção na atualização:** ponto de restauração antes de aplicar qualquer atualização de versão; textos antigos atualizados só onde você não havia editado.
 - **Correção:** o registro de atualizações aplicadas agora é salvo mesmo quando nenhum dado precisou mudar (antes, a atualização seria reavaliada a cada abertura).
 - **Dados:** continuam na chave `careeros:v1`, para não perder nada.
